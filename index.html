@@ -69,4 +69,46 @@ const run=e=>{e.preventDefault();const n=$('no');n.style.position='fixed';n.styl
 $('no').onpointerenter=$('no').onpointerdown=$('no').onclick=run;
 $('btns').onclick=e=>{if(e.target.dataset.a)$('r').textContent=e.target.dataset.a};
 for(let k=0;k<60;k++){const f=document.createElement('i'),z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*28}s`;document.body.append(f)}
-</script></body></html>
+</script></body><style>
+button {
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+button.selected {
+    background: #2196ff !important;
+    color: white !important;
+    border: 2px solid #65baff !important;
+    box-shadow: 0 0 15px rgba(33, 150, 255, 0.6);
+    transform: scale(1.05);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const buttons = document.querySelectorAll('button');
+
+    buttons.forEach(button => {
+
+        button.addEventListener('click', function() {
+
+            // Кнопка "Нет" не выбирается
+            if (this.textContent.trim().toLowerCase() === 'нет') {
+                return;
+            }
+
+            // Убираем подсветку со всех остальных
+            buttons.forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Подсвечиваем выбранную кнопку
+            this.classList.add('selected');
+
+        });
+
+    });
+
+});
+</script></html>
